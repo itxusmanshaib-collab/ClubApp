@@ -1,0 +1,80 @@
+<p-toast />
+
+<div class="dashboard-wrapper">
+  <header class="dashboard-header">
+    <div class="brand">
+      <h2>Club Control Center</h2>
+      <p>Welcome, {{ currentClub?.name }}</p>
+    </div>
+    <div class="actions">
+      <p-button label="Create Tournament" icon="pi pi-plus" (onClick)="openAddModal()" styleClass="p-button-success" />
+      <p-button label="Logout" icon="pi pi-sign-out" (onClick)="logout()" styleClass="p-button-danger p-button-text" />
+    </div>
+  </header>
+
+  <main class="dashboard-content">
+    <h3>Active Tournaments</h3>
+
+    @if (tournaments.length === 0) {
+      <div class="empty-state">
+        <i class="pi pi-calendar-times" style="font-size: 3rem; color: #999;"></i>
+        <p>No tournaments scheduled yet. Click 'Create Tournament' to add your first setup.</p>
+      </div>
+    } @else {
+      <div class="tournament-grid">
+        @for (trn of tournaments; track trn.id) {
+          <p-card [header]="trn.title" [subheader]="'ID: ' + trn.id" styleClass="tournament-card">
+            <div class="card-body">
+              <p><i class="pi pi-map-marker"></i> <strong>Location:</strong> {{ trn.location }}</p>
+              <p><i class="pi pi-calendar"></i> <strong>Duration:</strong> {{ trn.startDate }} to {{ trn.endDate }}</p>
+              <p><i class="pi pi-users"></i> <strong>Max Teams:</strong> {{ trn.teamsLimit }} Teams Allowed</p>
+            </div>
+          </p-card>
+        }
+      </div>
+    }
+  </main>
+</div>
+
+<p-dialog header="Host New Tournament Event" [(visible)]="displayAddModal" [modal]="true" [breakpoints]="{ '960px': '75vw', '641px': '100vw' }" [style]="{ width: '450px' }">
+  <form [formGroup]="tournamentForm" (ngSubmit)="onAddTournament()" class="tournament-form">
+    
+    <div class="form-field">
+      <label for="title">Tournament Title</label>
+      <input pInputText id="title" formControlName="title" placeholder="e.g., All Pakistan Premium Cup" class="w-full" />
+      @if (tournamentForm.get('title')?.invalid && tournamentForm.get('title')?.touched) {
+        <small class="error-text">Title is required (min 5 chars).</small>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="location">Venue / Location</label>
+      <input pInputText id="location" formControlName="location" placeholder="e.g., Gaddafi Stadium Lahore" class="w-full" />
+      @if (tournamentForm.get('location')?.invalid && tournamentForm.get('location')?.touched) {
+        <small class="error-text">Location details are required.</small>
+      }
+    </div>
+
+   <div class="form-field-group">
+  <div class="form-field">
+    <label for="startDate">Start Date</label>
+    <p-datepicker id="startDate" formControlName="startDate" appendTo="body" dateFormat="yy-mm-dd" styleClass="w-full" />
+  </div>
+  <div class="form-field">
+    <label for="endDate">End Date</label>
+    <p-datepicker id="endDate" formControlName="endDate" appendTo="body" dateFormat="yy-mm-dd" styleClass="w-full" />
+  </div>
+</div>
+
+    <div class="form-field">
+      <label for="teamsLimit">Teams Limit Size</label>
+      <p-inputNumber id="teamsLimit" formControlName="teamsLimit" [showButtons]="true" [min]="2" [max]="64" styleClass="w-full" />
+    </div>
+
+    <div class="dialog-footer">
+      <p-button type="button" label="Cancel" styleClass="p-button-text" (onClick)="displayAddModal = false" />
+      <p-button type="submit" label="Launch Event" [loading]="submitting" styleClass="p-button-raised" />
+    </div>
+
+  </form>
+</p-dialog>

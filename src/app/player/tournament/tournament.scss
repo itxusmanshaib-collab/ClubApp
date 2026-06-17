@@ -1,0 +1,66 @@
+.tournament-container {
+  padding: 1.25rem 1rem 2rem;
+  background: var(--p-content-background, #f4f5f7);
+  min-height: 100%;
+}
+
+.tournament-header {
+  margin-bottom: 1.25rem;
+  padding: 0 0.25rem;
+
+  h1 { font-size: 1.4rem; font-weight: 700; margin: 0 0 0.2rem; }
+  .subtitle { color: var(--p-text-muted-color, #6b7280); margin: 0; font-size: 0.85rem; }
+}
+
+.tournament-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.tournament-card {
+  background: var(--p-content-background, #fff);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.t-name { font-size: 1rem; font-weight: 700; margin: 0; }
+
+.t-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--p-text-muted-color, #6b7280);
+
+  i { font-size: 0.78rem; width: 16px; }
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.slots-left {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--p-primary-color, #6366f1);
+}

@@ -1,0 +1,93 @@
+.profile-container {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 1.25rem 2rem;
+  background: var(--p-content-background, #f4f5f7);
+  min-height: 100%;
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--p-content-background, #fff);
+  border-radius: 12px;
+  padding: 1.75rem 1.5rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.avatar-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--p-primary-color, #6366f1);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.user-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.role-badge {
+  text-transform: capitalize;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--p-primary-100, #e0e7ff);
+  color: var(--p-primary-700, #4338ca);
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  label {
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+}
+
+.readonly-value {
+  padding: 0.6rem 0.75rem;
+  background: var(--p-surface-100, #f3f4f6);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--p-text-color, #1f2937);
+}
+
+.error-text {
+  color: var(--p-red-500, #ef4444);
+  font-size: 0.72rem;
+}
+
+.action-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.logout-btn {
+  margin-top: 0.5rem;
+}

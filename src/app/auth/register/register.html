@@ -1,0 +1,140 @@
+<!-- <p-toast /> -->
+ <!-- Toast: top-center, mobile pe screen ke andar rahe -->
+<p-toast position="top-center" [style]="{ width: '90vw', maxWidth: '360px' }" />
+
+<div class="register-container">
+  <!-- Green diagonal background -->
+  <div class="hero-slash"></div>
+
+  <!-- Brand logo top-left -->
+  <div class="hero-brand">
+    <div class="brand-icon">
+      <i class="pi pi-shield"></i>
+    </div>
+    <span class="brand-name">ClubApp</span>
+  </div>
+
+  <!-- Title top-right -->
+  <div class="hero-heading">
+    <h1>Join the Club</h1>
+    <p>Create your account</p>
+  </div>
+
+  <!-- Main form card -->
+  <div class="register-card">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="register-form">
+
+      <!-- Name -->
+      <div class="form-field">
+        <label for="name">Full Name</label>
+        <input
+          pInputText
+          id="name"
+          formControlName="name"
+          placeholder="Muhammad Ali"
+          [class.ng-invalid]="name?.invalid && name?.touched"
+        />
+        @if (name?.invalid && name?.touched) {
+          <small class="error-text">Min 3 characters required</small>
+        }
+      </div>
+
+      <!-- Phone -->
+      <div class="form-field">
+        <label for="phoneNumber">Phone Number</label>
+        <input
+          pInputText
+          id="phoneNumber"
+          type="tel"
+          formControlName="phoneNumber"
+          placeholder="03XX XXXXXXX"
+          [class.ng-invalid]="phoneNumber?.invalid && phoneNumber?.touched"
+        />
+        @if (phoneNumber?.invalid && phoneNumber?.touched) {
+          <small class="error-text">Enter a valid Pakistani number</small>
+        }
+      </div>
+
+      <!-- Password row: side by side -->
+      <div class="password-row">
+        <div class="form-field">
+          <label>Password</label>
+          <p-password
+            formControlName="password"
+            [toggleMask]="true"
+            [feedback]="false"
+            placeholder="••••••"
+          />
+          @if (password?.invalid && password?.touched) {
+            <small class="error-text">Min 6 chars</small>
+          }
+        </div>
+
+        <div class="form-field">
+          <label>Confirm</label>
+          <p-password
+            formControlName="confirmPassword"
+            [toggleMask]="true"
+            [feedback]="false"
+            placeholder="••••••"
+          />
+          @if (form.errors?.['passwordsMismatch'] && confirmPassword?.touched) {
+            <small class="error-text">No match</small>
+          }
+        </div>
+      </div>
+
+      <!-- Role Pills -->
+      <div class="role-section">
+        <label>Register as</label>
+        <div class="role-pills">
+
+          <div
+            class="role-pill"
+            [class.selected]="form.get('isPlayer')?.value"
+            (click)="onRoleChange('player')"
+          >
+            <i class="pi pi-user role-icon"></i>
+            <span class="role-name">Player</span>
+          </div>
+
+          <div
+            class="role-pill"
+            [class.selected]="form.get('isClub')?.value"
+            (click)="onRoleChange('club')"
+          >
+            <i class="pi pi-building role-icon"></i>
+            <span class="role-name">Club</span>
+          </div>
+
+          <div
+            class="role-pill"
+            [class.selected]="form.get('isSupervisor')?.value"
+            (click)="onRoleChange('supervisor')"
+          >
+            <i class="pi pi-eye role-icon"></i>
+            <span class="role-name">Supervisor</span>
+          </div>
+
+        </div>
+        @if (form.errors?.['roleRequired'] && form.touched) {
+          <small class="error-text">Please select a role</small>
+        }
+      </div>
+
+      <!-- Submit -->
+      <div class="submit-btn-wrapper">
+        <p-button
+          type="submit"
+          label="Create Account"
+          styleClass="w-full"
+          [loading]="submitting"
+        />
+        <p class="login-link">
+          Already have an account? <a routerLink="/login">Log in</a>
+        </p>
+      </div>
+
+    </form>
+  </div>
+</div>

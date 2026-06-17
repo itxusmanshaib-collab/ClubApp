@@ -1,0 +1,96 @@
+<p-toast />
+<p-confirmDialog />
+
+<div class="profile-container">
+  <div class="profile-card">
+
+    <div class="avatar-section">
+      <div class="avatar-circle">
+        {{ currentUser?.name?.charAt(0)?.toUpperCase() || '?' }}
+      </div>
+      <h2 class="user-name">{{ currentUser?.name }}</h2>
+      <span class="role-badge">{{ currentUser?.role }}</span>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSave()" class="profile-form">
+
+      <div class="form-field">
+        <label for="name">Name</label>
+        @if (editMode) {
+          <input
+            pInputText
+            id="name"
+            formControlName="name"
+            class="w-full"
+            [class.ng-invalid]="name?.invalid && name?.touched"
+          />
+          @if (name?.invalid && name?.touched) {
+            <small class="error-text">Name must be at least 3 characters.</small>
+          }
+        } @else {
+          <div class="readonly-value">{{ currentUser?.name }}</div>
+        }
+      </div>
+
+      <div class="form-field">
+        <label>Phone Number</label>
+        <div class="readonly-value">{{ currentUser?.phoneNumber }}</div>
+      </div>
+
+      @if (editMode) {
+        <div class="form-field">
+          <label for="newPassword">New Password</label>
+          <p-password
+            inputId="newPassword"
+            formControlName="newPassword"
+            [toggleMask]="true"
+            [feedback]="true"
+            placeholder="Leave blank to keep current password"
+            styleClass="w-full"
+            inputStyleClass="w-full"
+          />
+          @if (newPassword?.invalid && newPassword?.touched) {
+            <small class="error-text">Password must be at least 6 characters.</small>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="confirmNewPassword">Confirm New Password</label>
+          <p-password
+            inputId="confirmNewPassword"
+            formControlName="confirmNewPassword"
+            [toggleMask]="true"
+            [feedback]="false"
+            placeholder="Re-enter new password"
+            styleClass="w-full"
+            inputStyleClass="w-full"
+          />
+          @if (form.errors?.['passwordsMismatch'] && confirmNewPassword?.touched) {
+            <small class="error-text">Passwords do not match.</small>
+          }
+        </div>
+      }
+
+      <div class="action-row">
+        @if (!editMode) {
+          <p-button label="Edit Profile" icon="pi pi-pencil" styleClass="w-full" (onClick)="enableEdit()" />
+        } @else {
+          <p-button label="Cancel" severity="secondary" styleClass="w-full" [outlined]="true" (onClick)="cancelEdit()" type="button" />
+          <p-button label="Save" icon="pi pi-check" type="submit" styleClass="w-full" [loading]="saving" />
+        }
+      </div>
+
+      @if (!editMode) {
+        <p-button
+          label="Log Out"
+          icon="pi pi-sign-out"
+          severity="danger"
+          [outlined]="true"
+          styleClass="w-full logout-btn"
+          type="button"
+          (onClick)="confirmLogout($event)"
+        />
+      }
+    </form>
+  </div>
+</div>

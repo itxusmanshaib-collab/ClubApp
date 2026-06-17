@@ -1,0 +1,32 @@
+<div class="ranking-container">
+  <div class="ranking-header">
+    <h1>Leaderboard</h1>
+    <p class="subtitle">Top players this season</p>
+  </div>
+
+  <div class="ranking-list">
+    @for (entry of leaderboard(); track entry.rank) {
+      <div class="ranking-row" [class.highlight]="entry.name === currentUserName()">
+        <div class="rank-badge" [ngClass]="rankBadgeClass(entry.rank)">
+          {{ entry.rank }}
+        </div>
+
+        <p-avatar [label]="entry.name.charAt(0)" shape="circle" size="large" />
+
+        <div class="player-info">
+          <span class="player-name">{{ entry.name }}</span>
+          <span class="player-record">{{ entry.wins }}W &middot; {{ entry.losses }}L</span>
+        </div>
+
+        <div class="points-section">
+          <span class="points">{{ entry.points }}</span>
+          <p-tag
+            [value]="entry.trend === 'same' ? '—' : (entry.trend === 'up' ? 'Up' : 'Down')"
+            [severity]="trendSeverity(entry.trend)"
+            [icon]="trendIcon(entry.trend)"
+          />
+        </div>
+      </div>
+    }
+  </div>
+</div>

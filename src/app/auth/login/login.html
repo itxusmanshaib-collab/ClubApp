@@ -1,0 +1,83 @@
+<!-- <p-toast /> -->
+<!-- Toast: top-center, mobile pe screen ke andar rahe -->
+<p-toast position="top-center" [style]="{ width: '90vw', maxWidth: '360px' }" />
+
+<div class="login-container">
+  <!-- Green diagonal background -->
+  <div class="hero-slash"></div>
+
+  <!-- Brand logo top-left -->
+  <div class="hero-brand">
+    <div class="brand-icon">
+      <i class="pi pi-shield"></i>
+    </div>
+    <span class="brand-name">ClubApp</span>
+  </div>
+
+  <!-- Title top-right -->
+  <div class="hero-heading">
+    <h1>Welcome Back</h1>
+    <p>Log in to continue</p>
+  </div>
+
+  <!-- Main form card -->
+  <div class="login-card">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form">
+
+      <!-- Phone -->
+      <div class="form-field">
+        <label for="phoneNumber">Phone Number</label>
+        <input
+          pInputText
+          id="phoneNumber"
+          type="tel"
+          formControlName="phoneNumber"
+          placeholder="03XX XXXXXXX"
+          [class.ng-invalid]="phoneNumber?.invalid && phoneNumber?.touched"
+        />
+        @if (phoneNumber?.invalid && phoneNumber?.touched) {
+          <small class="error-text">Enter a valid Pakistani number</small>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="form-field">
+        <label for="password">Password</label>
+        <p-password
+          inputId="password"
+          formControlName="password"
+          [toggleMask]="true"
+          [feedback]="false"
+          placeholder="••••••"
+        />
+        @if (password?.invalid && password?.touched) {
+          <small class="error-text">Min 6 chars</small>
+        }
+      </div>
+
+      <!-- Remember me + forgot password -->
+      <div class="login-options">
+        <div class="remember-me">
+          <p-checkbox [binary]="true" formControlName="rememberMe" inputId="rememberMe" />
+          <label for="rememberMe">Remember me</label>
+        </div>
+
+        <a routerLink="/forgot-password" class="forgot-link">Forgot password?</a>
+      </div>
+
+      <!-- Submit -->
+      <div class="submit-btn-wrapper">
+        <p-button
+          type="submit"
+          label="Log In"
+          styleClass="w-full"
+          [loading]="submitting"
+        />
+        <p class="register-link">
+          Don't have an account? <a routerLink="/register">Register</a>
+        </p>
+      </div>
+
+    </form>
+  </div>
+</div>

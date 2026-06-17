@@ -1,0 +1,41 @@
+<p-toast />
+
+<div class="tournament-container">
+  <div class="tournament-header">
+    <h1>Tournaments</h1>
+    <p class="subtitle">Upcoming and ongoing events</p>
+  </div>
+
+  <div class="tournament-list">
+    @for (t of tournaments(); track t.id) {
+      <div class="tournament-card">
+        <div class="card-top">
+          <h3 class="t-name">{{ t.name }}</h3>
+          <p-tag [value]="t.status" [severity]="statusSeverity(t.status)" styleClass="status-tag" />
+        </div>
+
+        <div class="t-details">
+          <div class="detail-row"><i class="pi pi-calendar"></i><span>{{ t.date }}</span></div>
+          <div class="detail-row"><i class="pi pi-map-marker"></i><span>{{ t.location }}</span></div>
+          <div class="detail-row"><i class="pi pi-wallet"></i><span>{{ t.entryFee }}</span></div>
+        </div>
+
+        <div class="card-bottom">
+          @if (t.status !== 'completed') {
+            <span class="slots-left">{{ t.slotsLeft > 0 ? t.slotsLeft + ' slots left' : 'Full' }}</span>
+          } @else {
+            <span class="slots-left">Event ended</span>
+          }
+
+          @if (t.joined) {
+            <p-button label="Joined" icon="pi pi-check" [disabled]="true" severity="secondary" [outlined]="true" />
+          } @else if (t.status === 'completed' || t.slotsLeft === 0) {
+            <p-button label="Unavailable" [disabled]="true" severity="secondary" [outlined]="true" />
+          } @else {
+            <p-button label="Join" icon="pi pi-plus" (onClick)="join(t)" />
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>
